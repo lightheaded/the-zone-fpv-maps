@@ -79,7 +79,7 @@ def test_every_map_config_is_valid(path):
 
 @pytest.mark.parametrize("path", MAPS, ids=lambda p: p.stem)
 def test_every_map_has_a_preview(path):
-    """The release workflow refuses a map without a preview. Fail here first.
+    """The release script refuses a map without a preview. Fail here first.
 
     A private map has no published preview by design, so it is skipped.
     """
@@ -167,7 +167,7 @@ def test_the_build_module_never_imports_an_extra_at_module_level():
     The facade pipeline needs scipy and the renderer needs moderngl, and both are
     optional. A top level import of either makes ``fpv_maps.build`` unimportable
     without it, which breaks every map rather than the one that asked for the extra.
-    That shipped once and the release workflow, which installs no extra, would have
+    That shipped once and the release script, which installs no extra, would have
     failed on all five maps.
     """
     source = (Path(__file__).parent.parent / "src" / "fpv_maps" / "build.py").read_text()
@@ -179,7 +179,7 @@ def test_the_build_module_never_imports_an_extra_at_module_level():
 def test_every_publisher_that_walks_the_maps_folder_skips_a_private_map():
     """Four of them do, and each one was found separately.
 
-    A private map is built and flown and never published. The release workflow builds
+    A private map is built and flown and never published. The release script builds
     and uploads, publish-tours.sh renders a tour and pushes it to the wiki,
     release-notes.sh writes it a section with its pictures, and fpv-maps gallery
     writes its wiki page. Every one of them enumerates maps/*.toml, so every one of
@@ -187,7 +187,7 @@ def test_every_publisher_that_walks_the_maps_folder_skips_a_private_map():
     """
     root = Path(__file__).parent.parent
     publishers = {
-        ".github/workflows/release.yml": "private = true",
+        "scripts/release.sh": "private = true",
         "scripts/publish-tours.sh": "private = true",
         "scripts/release-notes.sh": "private = true",
         "src/fpv_maps/cli.py": "cfg.private",

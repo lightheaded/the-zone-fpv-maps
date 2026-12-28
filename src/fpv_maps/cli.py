@@ -221,7 +221,7 @@ def gallery(out: Path | None, repo: str | None, branch: str) -> None:
         raise click.ClickException("maps/ holds no configuration")
     # A private map gets no wiki page. The wiki is public, and a page for such a map
     # would carry its preview and its tour pictures, which is the thing that must not
-    # be published. The release workflow, publish-tours.sh and release-notes.sh skip
+    # be published. release.sh, publish-tours.sh and release-notes.sh skip
     # them too, and this is the fourth publisher that walks maps/ and has to.
     maps = [cfg for cfg in (load_config(path) for path in configs) if not cfg.private]
     skipped = len(configs) - len(maps)

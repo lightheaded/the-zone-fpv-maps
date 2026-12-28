@@ -25,6 +25,8 @@ Docker gives a collaborator a build that works on the first try. The image is
 
 ## 2026-09-11: CI runs on Linux, macOS and Windows
 
+Replaced in part on 2026-12-28, see the last section of this file.
+
 Decision: the [GitHub Actions](https://github.com/features/actions) matrix installs and tests on all three, and builds the
 Docker image.
 
@@ -73,6 +75,8 @@ question about the game. `docs/the-zone-format.md` lists them.
 Why: an answer from a flight is a verified fact. A Discord answer is a hint. Both help.
 
 ## 2026-09-11: CI builds the release assets from the map configs
+
+Replaced in part on 2026-12-28, see the last section of this file.
 
 Decision: a tag `vX.Y.Z` makes GitHub Actions build every map in `maps/` from the
 open data and publish the files. One version for the whole repository. Release notes
@@ -354,3 +358,16 @@ and one flat color, which is far below the noise of the thing being measured.
 The build checks the gates because a survey mesh changes shape with its quality
 setting: a gate that is clear at 25 cm of error can be blocked at 3 cm. The first
 placement of gate 6 stood inside a treeline, which the check found.
+
+## 2026-12-28: CI runs on Forgejo, and a script makes the release
+
+Decision: [Forgejo Actions](https://forgejo.org/docs/latest/user/actions/) runs the checks,
+on Linux only. GitHub holds a mirror, the releases and the wiki, and it runs no checks.
+`scripts/release.sh` replaces the release workflow. The maintainer runs it with their own
+`gh` login.
+
+Why: the repository moved to a Forgejo server, which has no macOS or Windows runner and no
+GitHub token. The script builds from a fresh clone of the tag with an environment from
+`uv.lock`, so a local change cannot get into a release. The cost is that a path bug on
+Windows or macOS no longer fails in CI. `docs/development.md` names the commands to run
+there by hand.

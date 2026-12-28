@@ -213,9 +213,9 @@ gets a probe here first.
 ## Add a map to this list
 
 1. Build the map and copy `dist/<name>/<name>-preview.jpg` to `docs/screenshots/`.
-   Without the preview, the release workflow stops and `uv run pytest` fails.
+   Without the preview, `scripts/release.sh` stops and `uv run pytest` fails.
 2. Render the tour: `uv run fpv-maps tour maps/<name>.toml --publish`. Without a tour
-   picture the release workflow stops.
+   picture `scripts/release.sh` stops.
 3. Add a row to the table above and a section with the same headings as the others.
 4. Name the cluster of `docs/locations.md` that the box covers, in that file.
 5. The release notes name the new map by themselves, from the git history.
