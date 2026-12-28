@@ -6,7 +6,7 @@
 # videos from the newest release.
 #
 # The renderer needs an OpenGL 3.3 context, which a build agent does not have, so this
-# script runs on a workstation after scripts/release.sh finished.
+# script runs on a workstation after the release workflow finished.
 #
 #   scripts/publish-tours.sh v0.4.0              # videos and wiki pages
 #   scripts/publish-tours.sh v0.4.0 --no-wiki    # videos only
@@ -17,7 +17,6 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-repo="lightheaded/the-zone-fpv-maps"
 
 tag="${1:-}"
 wiki=1
@@ -62,7 +61,7 @@ if [ "$videos" -eq 1 ]; then
     echo "no tour video was found. Run 'uv run fpv-maps tour maps/<name>.toml' first." >&2
     exit 1
   fi
-  gh release upload "$tag" "${files[@]}" --repo "$repo" --clobber
+  gh release upload "$tag" "${files[@]}" --clobber
 fi
 
 if [ "$wiki" -eq 0 ]; then
@@ -72,10 +71,7 @@ fi
 
 echo "==> write and push the wiki pages"
 uv run fpv-maps gallery
-# The release and the wiki are on GitHub, and `origin` can be another server. Take the
-# address of the GitHub remote, so that the wiki uses the same login.
-remote=$(git remote -v | awk -v repo="$repo" '$2 ~ "github.*[:/]" repo "([.]git)?$" { print $2; exit }')
-remote="${remote:-https://github.com/$repo.git}"
+remote=$(git remote get-url origin)
 wiki_remote="${remote%.git}.wiki.git"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT

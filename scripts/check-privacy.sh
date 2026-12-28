@@ -3,7 +3,7 @@
 #
 # The text must hold no absolute home path, no personal email address, no private
 # network address and no internal host name. CI runs this script over the tracked
-# files, and scripts/release.sh runs it over the generated release notes.
+# files, and the release workflow runs it over the generated release notes.
 #
 # Usage: scripts/check-privacy.sh              # every tracked file
 #        scripts/check-privacy.sh FILE...      # only these files

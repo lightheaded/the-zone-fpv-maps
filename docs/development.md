@@ -188,9 +188,7 @@ uv run ruff format src tests
 uv run pytest
 ```
 
-CI runs the same commands on Linux, and it builds the Docker image. No CI runs on macOS
-or Windows. Run the commands above there by hand before a release, and after a change to
-paths, files or processes.
+CI runs the same commands on Linux, macOS and Windows, and builds the Docker image.
 
 ## Project layout
 

@@ -17,7 +17,7 @@
 # release, and it stays out of the two lists.
 #
 # Preview the notes before you tag. Every commit body goes onto a public page.
-# scripts/release.sh runs scripts/check-privacy.sh over the result.
+# The release workflow runs scripts/check-privacy.sh over the result.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

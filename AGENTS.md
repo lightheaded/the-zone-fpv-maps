@@ -82,7 +82,7 @@ docker compose run --rm pipeline build maps/tartu-annelinn-test.toml
 
 ## Releases: the commit message is the release note
 
-`scripts/release.sh vX.Y.Z` makes the release of a tag. It builds every map in `maps/`
+A tag `vX.Y.Z` runs `.github/workflows/release.yml`. It builds every map in `maps/`
 from the open data, writes the release notes from git history, runs the privacy gate
 and publishes the GitHub release with the map files, previews and build reports.
 
@@ -99,9 +99,9 @@ and publishes the GitHub release with the map files, previews and build reports.
   a change list, so it does not repeat the maps of earlier releases. The assets hold
   every map in every release, and `docs/maps.md` is the inventory of them all.
 - A new map needs a row in `docs/maps.md`, a preview and at least one tour picture in
-  `docs/screenshots/` before the tag. The script refuses a map without them.
+  `docs/screenshots/` before the tag. The workflow refuses a map without them.
 - The tour videos are not in git. `scripts/publish-tours.sh <tag>` uploads them to the
-  release and pushes the wiki pages, after `scripts/release.sh` finished.
+  release and pushes the wiki pages, after the workflow finished.
 
 So every commit on `main` needs a subject that stands alone as a change list line,
 and a body that explains the change to a reader who was not there. Reword `fix bug`
@@ -116,9 +116,7 @@ Cut a release:
 3. Commit with the subject `Release X.Y.Z` and a body that says what the release is for.
 4. Run `scripts/release-notes.sh` and read the result. It is the public page.
 5. Tag with a signature, `git tag -s vX.Y.Z -m "Release X.Y.Z"`, and push the tag.
-6. Run `scripts/release.sh vX.Y.Z` on a workstation. It uses your own `gh` login. If the
-   privacy gate stops it, delete the tag, reword, tag again. To find that before the tag,
-   run it with `--dry-run` first, which publishes nothing.
+6. Watch the workflow. If the privacy gate stops it, delete the tag, reword, tag again.
 7. Run `scripts/publish-tours.sh vX.Y.Z`. It uploads the tour videos to the release and
    pushes the wiki pages. The renderer needs a GPU, so a build agent cannot do it.
    The wiki must hold one page before the first run, and only a person can create it.
